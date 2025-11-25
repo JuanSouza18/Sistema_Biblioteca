@@ -25,6 +25,12 @@ typedef struct {
     int total_livros;
 } Biblioteca;
 
+// FUNÇÃO ESSENCIAL PARA EVITAR ERROS DE INPUT (LIMPEZA DE BUFFER)
+void limparBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
 void cadastrarLivro(Biblioteca *b) {
     if (b->total_livros >= max_livros) {
         printf("Limite máximo de livros atingido!\n");
@@ -34,7 +40,12 @@ void cadastrarLivro(Biblioteca *b) {
     Livro novo;
     printf("\n=== Cadastro de Livro ===\n");
     printf("ID do livro: ");
-    scanf("%d", &novo.id);
+    if (scanf("%d", &novo.id) != 1) { // Verifica se a leitura foi bem-sucedida
+        printf("ERRO: ID inválido!\n");
+        limparBuffer();
+        return;
+    }
+    limparBuffer(); // Corrigido: Limpeza após scanf
 
     for (int i = 0; i < b->total_livros; i++) {
         if (b->livros[i].id == novo.id) {
@@ -44,7 +55,7 @@ void cadastrarLivro(Biblioteca *b) {
     }
 
     printf("Nome do livro: ");
-    getchar();
+    // getchar() removido, substituído por limparBuffer() antes
     fgets(novo.nome, 50, stdin);
     novo.nome[strcspn(novo.nome, "\n")] = 0;
 
@@ -54,9 +65,12 @@ void cadastrarLivro(Biblioteca *b) {
 
     printf("Ano de publicação: ");
     scanf("%d", &novo.ano_publicacao);
+    limparBuffer(); // Corrigido: Limpeza após scanf
 
     printf("Quantidade disponível (máx. %d): ", max_exemplares);
     scanf("%d", &novo.qtd_disponivel);
+    limparBuffer(); // Corrigido: Limpeza após scanf
+
     if (novo.qtd_disponivel > max_exemplares)
         novo.qtd_disponivel = max_exemplares;
 
@@ -89,6 +103,7 @@ void buscarLivro(Biblioteca *b) {
     int id;
     printf("Digite o ID do livro: ");
     scanf("%d", &id);
+    limparBuffer(); // Corrigido: Limpeza após scanf
 
     for (int i = 0; i < b->total_livros; i++) {
         if (b->livros[i].id == id) {
@@ -106,6 +121,7 @@ void emprestarLivro(Biblioteca *b) {
     int id;
     printf("Digite o ID do livro para empréstimo: ");
     scanf("%d", &id);
+    limparBuffer(); // Corrigido: Limpeza após scanf
 
     for (int i = 0; i < b->total_livros; i++) {
         if (b->livros[i].id == id) {
@@ -117,7 +133,7 @@ void emprestarLivro(Biblioteca *b) {
             }
 
             Pessoa p;
-            getchar();
+            // getchar() removido, substituído por limparBuffer() antes
             printf("Nome da pessoa: ");
             fgets(p.nome, 50, stdin);
             p.nome[strcspn(p.nome, "\n")] = 0;
@@ -146,7 +162,9 @@ void devolverLivro(Biblioteca *b) {
     char cpf[15];
     printf("Digite o ID do livro para devolução: ");
     scanf("%d", &id);
-    getchar();
+    limparBuffer(); // Corrigido: Limpeza após scanf
+    // getchar() removido, substituído por limparBuffer() antes
+
     printf("Digite o CPF da pessoa: ");
     fgets(cpf, 15, stdin);
     cpf[strcspn(cpf, "\n")] = 0;
@@ -176,6 +194,7 @@ void removerLivro(Biblioteca *b) {
     int id;
     printf("Digite o ID do livro para remover: ");
     scanf("%d", &id);
+    limparBuffer(); // Corrigido: Limpeza após scanf
 
     for (int i = 0; i < b->total_livros; i++) {
         if (b->livros[i].id == id) {
@@ -204,6 +223,7 @@ int main() {
         printf("7 - Encerrar\n");
         printf("Escolha: ");
         scanf("%d", &opcao);
+        limparBuffer(); // Corrigido: Limpeza após scanf da opção
 
         switch (opcao) {
             case 1: cadastrarLivro(&biblioteca); break;
